@@ -1,0 +1,37 @@
+--- a/usr/share/sailfish-vpn/openconnect/advanced.qml
++++ b/usr/share/sailfish-vpn/openconnect/advanced.qml
+@@ -8,6 +8,7 @@
+     function setProperties(providerProperties) {
+         openConnectServerCert.text = getProperty('OpenConnect.ServerCert')
+         openConnectVPNHost.text = getProperty('OpenConnect.VPNHost')
++        openConnectUsergroup.text = getProperty('OpenConnect.Usergroup')
+         openConnectCACert.path = getProperty('OpenConnect.CACert')
+         openConnectAllowSelfSignedCert.checked = getProperty('OpenConnect.AllowSelfSignedCert') === 'true'
+         var protocol = getProperty('OpenConnect.Protocol')
+@@ -36,6 +37,7 @@
+     function updateProperties(providerProperties) {
+         updateProvider('OpenConnect.ServerCert', openConnectServerCert.text)
+         updateProvider('OpenConnect.VPNHost', openConnectVPNHost.text)
++        updateProvider('OpenConnect.Usergroup', openConnectUsergroup.text)
+         updateProvider('OpenConnect.CACert', openConnectCACert.path)
+         updateProvider('OpenConnect.AllowSelfSignedCert', openConnectAllowSelfSignedCert.checked.toString())
+ 
+@@ -86,6 +88,18 @@
+ 
+         //% "Server after authentication"
+         label: qsTrId("settings_network-la-vpn_openconnect_vpnhost")
++        nextFocusItem: openConnectUsergroup
++    }
++
++    // bigbob.fun-vpn-openconnect-usergroup: same as openconnect --usergroup
++    // (AnyConnect authentication group or GlobalProtect portal/gateway, sent as the URL path)
++    ConfigTextField {
++        id: openConnectUsergroup
++
++        readonly property bool _fr: Qt.locale().name.indexOf("fr") === 0
++        label: _fr ? "Groupe d'utilisateurs" : "User group"
++        description: _fr ? "AnyConnect : groupe d'authentification (certains serveurs exigent une barre oblique finale, ex. : groupe/). GlobalProtect : portal ou gateway."
++                         : "AnyConnect: authentication group (some servers need a trailing slash, e.g. group/). GlobalProtect: portal or gateway."
+         nextFocusItem: openConnectMTU
+     }
+ 
