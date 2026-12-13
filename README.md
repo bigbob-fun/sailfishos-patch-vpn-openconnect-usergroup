@@ -9,7 +9,7 @@ connman already supports this setting; only the field was missing from the setti
 
 Tested only on the **Jolla Phone (2026)** with **Sailfish OS 5.2.0.22**.
 
-Discussion: https://forum.sailfishos.org/t/37705
+Discussion: https://forum.sailfishos.org/t/37705/2
 
 ![User group field in the OpenConnect advanced settings (French UI)](screenshots/user-group-field.png)
 
