@@ -7,7 +7,7 @@ Adds a **User group** field to the advanced settings of OpenConnect VPN profiles
 
 connman already supports this setting; only the field was missing from the settings app, so until now it had to be added by hand to the profile file in `/home/defaultuser/.local/share/system/privileged/connman-vpn/`.
 
-Tested only on the **Jolla Phone (2026)** with **Sailfish OS 5.2.0.22**.
+Tested only on the **Jolla Phone (2026)** with **Sailfish OS 5.2.0.22**. It applies unchanged to **5.2.0.23**, which my phone runs now.
 
 Discussion: https://forum.sailfishos.org/t/37705/2
 
@@ -25,6 +25,14 @@ The patch touches one QML file, `/usr/share/sailfish-vpn/openconnect/advanced.qm
 
 1. Install [Patchmanager](https://openrepos.net/content/patchmanager/patchmanager) 3.x.
 2. As root, copy the `patch` folder to `/usr/share/patchmanager/patches/bigbob.fun-vpn-openconnect-usergroup/` (it must contain `patch.json` and `unified_diff.patch`).
+
+   In a terminal on the phone, open a root shell with `devel-su`, then:
+
+   ```
+   mkdir -p /usr/share/patchmanager/patches/bigbob.fun-vpn-openconnect-usergroup && cd /usr/share/patchmanager/patches/bigbob.fun-vpn-openconnect-usergroup
+   curl -fLO https://raw.githubusercontent.com/bigbob-fun/sailfishos-patch-vpn-openconnect-usergroup/HEAD/patch/patch.json
+   curl -fLO https://raw.githubusercontent.com/bigbob-fun/sailfishos-patch-vpn-openconnect-usergroup/HEAD/patch/unified_diff.patch
+   ```
 3. In Settings → Patchmanager, apply **OpenConnect VPN: User group field (bigbob.fun)**.
 4. Close and reopen the Settings app.
 
@@ -32,7 +40,7 @@ To remove it, unapply the patch in Patchmanager. A value already saved stays in 
 
 ## Limits
 
-- Only tested on the Jolla Phone (2026), Sailfish OS 5.2.0.22. The patch declares only that version as compatible.
+- Only tested on the Jolla Phone (2026), Sailfish OS 5.2.0.22; applies unchanged to 5.2.0.23. The patch declares only these versions as compatible.
 - Tested with a GlobalProtect profile (`gateway`); not tested against an AnyConnect headend.
 
 ## Licence
